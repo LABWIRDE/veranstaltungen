@@ -11,6 +11,7 @@
 ## Fotos (Ordner aus Spalte „Папка“)
 - Bilder, die **vor** Beginn hochgeladen wurden → Ankündigung, Titelbild = Datei mit „cover“ im Namen, sonst die erste nach Name.
 - Bilder, die **nach** Beginn hochgeladen wurden (oder im Unterordner „Фото“) → Fotos von der Veranstaltung.
+- Ausnahme: „cover“ oder „anons“ im Dateinamen → immer Ankündigung (z. B. nachträglich von Tilda übernommene Bilder).
 - Partnerlogos: Dateien mit „logo“/„лого“ im Namen oder Unterordner „Логотипы“/„Logos“.
 - Ohne Bilder: Titelbild der Tilda-Seite (Spalte „Ссылка на сайт“).
 - Projektlogos: `logos/<Projektkürzel>/` in diesem Repository (z. B. `logos/FF26/bpb.png`).
