@@ -42,8 +42,9 @@ h1,h2,h3{font-weight:600;line-height:1.2;margin:0}
 .karte[hidden]{display:none}
 .karte-bild{position:relative;aspect-ratio:3/2;background:var(--gruen-hell);overflow:hidden}
 .karte-bild img{width:100%;height:100%;object-fit:cover}
-.ohne-bild{display:grid;place-items:center;background:linear-gradient(135deg,var(--gruen),#1f7a3e)}
-.ohne-bild>span{color:#fff;font-weight:600;font-size:22px;text-transform:uppercase;letter-spacing:.04em;opacity:.9}
+.ohne-bild{display:grid;place-items:center;background:repeating-linear-gradient(135deg,#e9ece9 0 14px,#f3f5f3 14px 28px);border-bottom:1px dashed #c9cfc9}
+.platzhalter{display:flex;flex-direction:column;align-items:center;gap:6px;color:#7a847a;font-size:14px;font-weight:500}
+.platzhalter svg{width:40px;height:40px;fill:none;stroke:#9aa59a;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .datum-marke{position:absolute;left:12px;top:12px;background:#fff;border-radius:10px;padding:6px 10px 5px;text-align:center;line-height:1;min-width:52px}
 .datum-marke b{display:block;font-size:24px;color:var(--gruen)}
 .datum-marke span{font-size:13px;text-transform:uppercase;letter-spacing:.04em;font-weight:500}
@@ -65,6 +66,8 @@ h1,h2,h3{font-weight:600;line-height:1.2;margin:0}
   background:#333 center/cover no-repeat;position:relative;padding:60px 20px}
 .hero::before{content:"";position:absolute;inset:0;background:rgba(0,0,0,.5)}
 .hero-ohne-bild{background:linear-gradient(135deg,var(--gruen),#1f6f3a);min-height:420px}
+.hero-platzhalter{display:flex;width:fit-content;align-items:center;gap:8px;border:1px dashed rgba(255,255,255,.7);border-radius:30px;padding:5px 14px;font-size:15px;margin:0 auto 18px;opacity:.9}
+.hero-platzhalter svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:1.6}
 .hero-ohne-bild::before{background:none}
 .hero-innen{position:relative;max-width:900px}
 .hero h1{font-size:clamp(30px,5.4vw,54px);text-transform:uppercase;letter-spacing:.01em}
