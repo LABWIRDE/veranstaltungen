@@ -67,7 +67,7 @@ function eintrag(z) {
     },
   };
   e.vorbei = (jetzt) => e.status.startsWith("проведен") || (e.ende || e.start) < jetzt;
-  if (reg && reg !== "нет" && !e.anmeldung.link) warn(`${e.id}: Registrierung „${v(z, "Регистрация")}", aber kein Link.`);
+  e.regOhneLink = reg && reg !== "нет" && !e.anmeldung.link ? v(z, "Регистрация") : "";
   return e;
 }
 
@@ -114,13 +114,17 @@ for (const e of alle) {
 fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(OUT, { recursive: true });
 
+// Hinweise für das Team nur zu kommenden Veranstaltungen (vergangene sind erledigt)
 for (const e of alle) {
+  const w = e.vorbei(JETZT) ? () => {} : warn;
+  if (e.regOhneLink) w(`${e.id} (${e.titel.ru}): Registrierung „${e.regOhneLink}“, aber kein Link.`);
   if (e.demoBild) {
     e.fotos = { titel: { klein: e.demoBild, gross: e.demoBild }, vorher: [], nachher: e.demoGalerie.map((u) => ({ klein: u, gross: u })), logos: [] };
   } else {
-    e.fotos = await fotosFuer(e, { cacheDir: CACHE, siteDir: OUT, warn });
+    e.fotos = await fotosFuer(e, { cacheDir: CACHE, siteDir: OUT, warn: w });
   }
-  for (const l of ["de", "en"]) if (!e.anons[l] && e.anons.ru) warn(`${e.id}: Ankündigung ${l.toUpperCase()} fehlt.`);
+  const fehlend = ["de", "en"].filter((l) => !e.anons[l] && e.anons.ru).map((l) => l.toUpperCase());
+  if (fehlend.length) w(`${e.id} (${e.titel.ru}): Ankündigung ${fehlend.join("/")} fehlt.`);
 }
 
 const kommend = alle.filter((e) => !e.vorbei(JETZT)).sort((a, b) => a.start - b.start);
