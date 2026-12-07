@@ -49,7 +49,7 @@ function eintrag(z) {
     regalien: { ru: v(z, "Ведущий (регалии)"), de: v(z, "Регалии (DE)"), en: v(z, "Регалии (EN)") },
     moderation: v(z, "Ведущий (имя)"),
     seite: v(z, "Ссылка на сайт"),
-    ordner: v(z, "Папка"),
+    bilder: Array.isArray(z._bilder) ? z._bilder : [],
     demoBild: v(z, "_demoBild"), demoGalerie: z._demoGalerie || [],
     typ: v(z, "Тип"),
     sprache: v(z, "Язык"),

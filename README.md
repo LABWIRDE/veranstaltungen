@@ -3,10 +3,10 @@
 Öffentliche Veranstaltungsseite unter **https://veranstaltungen.lab-wir.de** (DE / RU / EN).
 
 ## So funktioniert es
-- Quelle ist das Blatt **Register** der Tabelle „WIR Veranstaltungsregister“. Gelesen wird über ein Google-Dienstkonto mit Leserechten (Secrets `GOOGLE_SA_KEY` = JSON-Schlüssel, `REGISTER_SHEET_ID`). Nie Schlüssel in Dateien eintragen!
+- Quelle ist das Blatt **Register** der Tabelle „WIR Veranstaltungsregister“ (Shared Drive „02 Projekte & Verwaltung“). In der Tabelle läuft der Website-Export (`apps-script/Website_Export.gs`, als Web-App veröffentlicht). Er gibt nur öffentliche Zeilen und Spalten und die Bilder aus den Veranstaltungsordnern aus. Seine geheime Adresse (mit Token) liegt als Secret `REGISTER_URL` im Repository – wie früher die Kalender-Adresse `KALENDER_ICS`. Nie in Dateien eintragen!
 - Die GitHub Action `.github/workflows/deploy.yml` baut die Seite stündlich neu (und bei jedem Push / per Hand).
 - Angezeigt werden nur Zeilen mit `Публичное = Да` **und** `Статус = Подтверждено` oder `Проведено`. Abgesagte nie.
-- Verwendet werden nur diese Spalten: ID, Название, Название (DE), Название (EN), Ссылка на сайт, Папка, Тип, Язык, Проекты, Место, Адрес, Дата, Начало, Конец, Ведущий (имя), Ведущий (регалии), Регалии (DE), Регалии (EN), Анонс, Анонс (DE), Анонс (EN), Итог (RU), Итог (DE), Итог (EN), Стоимость, Статус, Публичное, Регистрация, Ссылка на регистрацию, Лимит мест (nur als Hinweis „Plätze begrenzt“, die Zahl wird nicht veröffentlicht). Alle anderen Spalten (Ответственный, Statistik, Donaten …) werden nie gelesen.
+- Verwendet werden nur diese Spalten: ID, Название, Название (DE), Название (EN), Ссылка на сайт, Папка, Тип, Язык, Проекты, Место, Адрес, Дата, Начало, Конец, Ведущий (имя), Ведущий (регалии), Регалии (DE), Регалии (EN), Анонс, Анонс (DE), Анонс (EN), Итог (RU), Итог (DE), Итог (EN), Стоимость, Статус, Публичное, Регистрация, Ссылка на регистрацию, Лимит мест (nur als Hinweis „Plätze begrenzt“, die Zahl wird nicht veröffentlicht). Alle anderen Spalten (Ответственный, Statistik, Donaten …) gibt der Website-Export nie aus.
 
 ## Fotos (Ordner aus Spalte „Папка“)
 - Bilder, die **vor** Beginn hochgeladen wurden → Ankündigung, Titelbild = Datei mit „cover“ im Namen, sonst die erste nach Name.
@@ -21,5 +21,5 @@
 - Zum Einbetten in Tilda ohne Kopf/Fuß: `…/?embed=1&projekt=FF26`
 
 ## Lokal testen
-`npm install && node build.mjs` – ohne Schlüssel werden die Demo-Daten aus `fixtures/demo.json` verwendet; Ergebnis in `_site/`.
+`npm install && node build.mjs` – ohne `REGISTER_URL` werden die Demo-Daten aus `fixtures/demo.json` verwendet; Ergebnis in `_site/`.
 Projektnamen für die Filter stehen in `projekte.json`.
