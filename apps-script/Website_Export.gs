@@ -135,11 +135,30 @@ function bild_(id) {
   return { mime: blob.getContentType(), data: Utilities.base64Encode(blob.getBytes()) };
 }
 
-/** Einmalig von Hand ausführen: erzeugt das geheime Token und zeigt es im Protokoll an. */
+/** Adresse der veröffentlichten Web-App (Bereitstellung „Website-Export veranstaltungen.lab-wir.de“).
+ *  In der Tabelle steht hier die echte /exec-Adresse; im öffentlichen Repository bewusst nicht. */
+const WEBAPP_URL = 'https://script.google.com/macros/s/<ID der Bereitstellung>/exec';
+
+/** Einmalig von Hand ausführen: erzeugt ein neues geheimes Token (das alte wird ungültig). */
 function tokenErzeugen() {
   const token = Utilities.getUuid().replace(/-/g, '') + Utilities.getUuid().replace(/-/g, '');
   PropertiesService.getScriptProperties().setProperty('TOKEN', token);
-  const url = ScriptApp.getService().getUrl();
-  Logger.log('Neues Token gesetzt. Diese ganze Zeile als GitHub-Secret REGISTER_URL eintragen (geheim halten!):');
-  Logger.log(url + '?token=' + token);
+  githubZeileAnzeigen();
+}
+
+/** Zeigt im Protokoll die ganze Zeile für das GitHub-Secret REGISTER_URL (geheim halten!). */
+function githubZeileAnzeigen() {
+  const token = PropertiesService.getScriptProperties().getProperty('TOKEN');
+  Logger.log('Diese ganze Zeile als GitHub-Secret REGISTER_URL eintragen (geheim halten!):');
+  Logger.log(WEBAPP_URL + '?token=' + token);
+}
+
+/** Test ohne Token: zeigt, wie viele Veranstaltungen und Bilder der Export liefern würde. */
+function exportTesten() {
+  const d = veranstaltungen_();
+  const bilder = d.termine.reduce((n, t) => n + t._bilder.filter((b) => b.id).length, 0);
+  const fehler = d.termine.filter((t) => t._bilder.some((b) => b.fehler)).map((t) => t['ID']);
+  Logger.log('Öffentliche Veranstaltungen: ' + d.termine.length + ', Bilder: ' + bilder);
+  Logger.log('Spalten: ' + Object.keys(d.termine[0] || {}).join(', '));
+  if (fehler.length) Logger.log('Ordner nicht lesbar bei: ' + fehler.join(', '));
 }
