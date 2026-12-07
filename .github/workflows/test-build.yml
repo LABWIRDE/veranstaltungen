@@ -1,0 +1,39 @@
+name: Testlauf (ohne Veröffentlichung)
+
+# Läuft bei Pull Requests nach main: baut die Seite mit echten Daten,
+# veröffentlicht aber NICHTS. Ergebnis als Artefakt „site-vorschau“ zum Herunterladen.
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install --no-audit --no-fund
+      - uses: actions/cache@v4
+        with:
+          path: .cache/fotos
+          key: fotos-${{ github.run_id }}
+          restore-keys: fotos-
+      - run: node build.mjs
+        env:
+          REGISTER_URL: ${{ secrets.REGISTER_URL }}
+      - name: Prüfen, dass keine internen Spalten in der Seite stehen
+        run: |
+          if grep -rIl -e "Итого муж" -e "Миг_муж" -e "Немцы_мал" -e "Лист ожидания" _site; then
+            echo "Interne Daten gefunden!"; exit 1; fi
+          echo "OK: keine internen Spalten gefunden."
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site-vorschau
+          path: _site
+          retention-days: 7

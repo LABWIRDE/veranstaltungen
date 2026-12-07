@@ -25,9 +25,14 @@ jobs:
         with:
           node-version: 20
       - run: npm install --no-audit --no-fund
+      - uses: actions/cache@v4
+        with:
+          path: .cache/fotos
+          key: fotos-${{ github.run_id }}
+          restore-keys: fotos-
       - run: node build.mjs
         env:
-          KALENDER_ICS: ${{ secrets.KALENDER_ICS }}
+          REGISTER_URL: ${{ secrets.REGISTER_URL }}
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
